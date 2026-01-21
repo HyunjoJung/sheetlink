@@ -112,7 +112,8 @@ public partial class LinkExtractorService
                     {
                         CellReference = $"A{newRowIndex}",
                         DataType = CellValues.String,
-                        CellValue = new CellValue(title)
+                        CellValue = new CellValue(title),
+                        StyleIndex = 2
                     };
                     var newUrlCell = new Cell
                     {
@@ -125,7 +126,7 @@ public partial class LinkExtractorService
                     var hyperlinkId = AddHyperlinkRelationship(newWorksheetPart, sanitizedUrl);
                     hyperlinks.Append(new Hyperlink
                     {
-                        Reference = $"B{newRowIndex}",
+                        Reference = $"A{newRowIndex}",
                         Id = hyperlinkId
                     });
 
